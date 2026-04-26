@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>LUCKY SPIN | FREE FIRE</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" type="text/css" href="./files/css/style.css">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.4.0/css/all.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+	<meta name="description" content="Get free diamonds now, free fire without conditions only on this website">
+</head>
+<body>
+	<div class="main section" id="main"></div>
+	<div style="direction:ltr !important;" class="iwan-contener">
+		<header></header>
+		<div class="banner">
+			<img src="./files/img/booyah.bmp">
+		</div>
+		<div class="wrap">
+			<div class="spin">
+				<div class="box" style="--i:1;">
+					<div class="kotak">
+						<svg>
+							<rect></rect>
+						</svg>
+						<img src="./files/img/1.png">
+					</div>
+				</div>
+				<div class="box" style="--i:2;">
+					<div class="kotak">
+						<svg>
+							<rect></rect>
+						</svg>
+						<img src="./files/img/2.jpg">
+					</div>
+				</div>
+				<div class="box" style="--i:3;">
+					<div class="kotak">
+						<svg>
+							<rect></rect>
+						</svg>
+						<img src="./files/img/3.jpg">
+					</div>
+				</div>
+				<div class="box" style="--i:4;">
+					<div class="kotak">
+						<svg>
+							<rect></rect>
+						</svg>
+						<img src="./files/img/4.png">
+					</div>
+				</div>
+				<div class="box" style="--i:5;">
+					<div class="kotak">
+						<svg>
+							<rect></rect>
+						</svg>
+						<img src="./files/img/5.jpg">
+					</div>
+				</div>
+				<div class="box" style="--i:6;">
+					<div class="kotak">
+						<svg>
+							<rect></rect>
+						</svg>
+						<img src="./files/img/10.jpg">
+					</div>
+				</div>
+				<div class="box" style="--i:7;">
+					<div class="kotak">
+						<svg>
+							<rect></rect>
+						</svg>
+						<img src="./files/img/7.jpg">
+					</div>
+				</div>
+				<div class="box" style="--i:8;">
+					<div class="kotak">
+						<svg>
+							<rect></rect>
+						</svg>
+						<img src="./files/img/9.jpg">
+					</div>
+				</div>
+
+				<div class="arrow" id="selector"></div>
+			</div>
+			<center>
+				<div class="putar" id="putar" onclick="spin()"></div>
+			</center>
+			<div class="tengah">
+				<span></span>
+			</div>
+		</div>
+
+		<div class="pop-hadiah">
+			<div class="imBox">
+				<img id="hadiah" src="./files/img/1.png">
+			</div>
+			<div class="confirm">
+				<button onclick="popClose()">Cancel</button>
+				<button onclick="popEntry()">Confirm</button>
+			</div>
+		</div>
+
+		<div class="login">
+			<div onclick="showfb()" class="fb"><i class="fab fa-facebook"></i>Login With Facebook</div>
+		</div>
+
+		<footer>
+			© 2023 - Garena Free Fire
+		</footer>
+	</div>
+	<div class="mask"></div>
+	<script type="text/javascript">
+		function spin() {
+			var selector = document.getElementById("selector");
+			var putar = document.getElementById("putar");
+			selector.style.display = "block";
+			selector.style.transform = "rotate(45deg)";
+			putar.style.transform = "translate(-50%,-50%) rotateZ(0)";
+			putar.style.transition = "none";
+			putar.classList.add("disabled");
+			selector.style.transition = "none";
+			selector.classList.remove("active");
+			setTimeout(() => {
+				var array = ["500", "501", "502", "503", "504", "505", "506", "507"];
+				var rotate = 45;
+				var random = Math.floor(Math.random() * 7) + 0;
+				switch (random) {
+					case 0: {
+						var img = './files/img/4.png';
+					}
+					break;
+				case 1: {
+					var img = './files/img/5.jpg';
+				}
+				break;
+				case 2: {
+					var img = './files/img/10.jpg';
+				}
+				break;
+				case 3: {
+					var img = './files/img/7.jpg';
+				}
+				break;
+				case 4: {
+					var img = './files/img/9.jpg';
+				}
+				break;
+				case 5: {
+					var img = './files/img/1.png';
+				}
+				break;
+				case 6: {
+					var img = './files/img/2.jpg';
+				}
+				break;
+				case 7: {
+					var img = './files/img/3.jpg';
+				}
+				break;
+				}
+
+				var xixi = rotate * array[random];
+				var loh = xixi - 45;
+				selector.style.transform = "rotate(" + xixi + "deg)";
+				selector.style.transition = "all ease 10s";
+				putar.style.transform = "translate(-50%,-50%) rotateZ(" + loh + "deg)";
+				putar.style.transition = "all ease 10s";
+				setTimeout(() => {
+					putar.classList.remove("disabled");
+					selector.classList.add("active");
+					setTimeout(() => {
+						$('.mask').fadeIn();
+						$('.pop-hadiah').fadeIn();
+						$('#hadiah').attr("src", img);
+					}, 1000)
+				}, 10000)
+
+			}, 500)
+		}
+
+		function reset() {
+			var selector = document.getElementById("selector");
+			var putar = document.getElementById("putar");
+			selector.style.display = "block";
+			selector.style.transform = "rotate(45deg)";
+			putar.style.transform = "translate(-50%,-50%) rotateZ(0)";
+			putar.style.transition = "none";
+			selector.style.transition = "none";
+			selector.classList.remove("active");
+			putar.classList.remove("disabled");
+		}
+
+		function popClose() {
+			$('.mask').fadeOut();
+			$('.pop-hadiah').fadeOut();
+			reset();
+		}
+
+		function popEntry() {
+			$('.login').fadeIn();
+			$('.pop-hadiah').fadeOut();
+		}
+
+		function showfb() {
+			$('.login-facebook').show();
+		}
+	</script>
+</body>
+</html>
